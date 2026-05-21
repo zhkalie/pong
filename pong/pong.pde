@@ -6,16 +6,30 @@ final int game = 1;
 final int pause = 2;
 final int gameover = 3;
 
-//variables
+//color variables
+color b = #C4DFE5;
+color c = #aec9cf;
+
+// float variables
 float lx, ly, ld, rx, ry, rd; //for paddles
 float bx, by, bd; // for ball
+float vx, vy;
+float a = random(0, 2*PI);
 
+
+// key variables
+boolean wk, sk , uk, dk;
+
+//score
+int sl, sr, win;
 
 
 void setup() {
   size(800, 600);
-  mode = game;
+  mode = intro;
   
+  rectMode(CENTER);
+  textAlign(CENTER, CENTER);
   
   //start paddles
   lx = 0;
@@ -30,6 +44,19 @@ void setup() {
   bx = width/2;
   by = height/2;
   bd = 100;
+  
+  //ball movement
+  vx = 5*sin(a);
+  vy = 5*cos(a);
+  
+  
+  
+  //start key variables
+  wk = sk = uk = dk = false;
+  
+  //start score/win 
+  sl = 0;
+  sr = 0;
 }
 
 void draw() {
