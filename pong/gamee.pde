@@ -4,6 +4,8 @@ void game() {
   stroke(c);
   line(400, 0, 400, 600);
   
+  
+  
   // draw paddless
   fill(255);
   circle(lx, ly, ld);
@@ -12,8 +14,20 @@ void game() {
   //moving paddles
   if (wk == true) ly = ly - 5;
   if (sk == true) ly = ly + 5;
-  if (uk == true) ry = ry - 5;
-  if (dk == true) ry = ry + 5;
+  
+  if(AI == false) {
+    if (uk == true) ry = ry - 5;
+    if (dk == true) ry = ry + 5;
+  //} else {
+  //  if (bx = rs) {
+  //    if (by > ry) {
+  //      ry = by;
+  //    } 
+  //    if (by < ry) {
+  //      ry = by;
+  //    }
+  //  }
+  }
   
   //ball
   fill(255);
@@ -34,16 +48,35 @@ void game() {
   //ls
   textSize(80);
   text(sl, 200, 80);
-  
+
   
   //rs
   textSize(80);
   text(sr, 600, 80);
+  
+  //timer
+  textSize(80);
+  text(timer, 600, 500);
+  timer = timer - 1;
+  
+  
+  if (bx > 0) {
+    sr++;
+    bx = width/2;
+    by = height/2;
+  }
 
+    if (bx < 800) {
+    ls++;
+    bx = width/2;
+    by = height/2;
+  }
 }
 
 void gameclick(){
   if ( mouseX > 0 && mouseX < 800 && mouseY > 0 && mouseY < 600) {
     mode = pause;
+  } else {
+  if(timer == 0) mode = gameover;
   }
 }

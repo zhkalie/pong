@@ -30,10 +30,16 @@ void intro() {
 
 void introclick(){
   if(mouseX > 150 && mouseX < 350 && mouseY > 350 && mouseY < 450) {
-    
+    mode = game;
+    music.pause();
+    music.rewind();
+    AI = true;
   }
   
   if(mouseX > 450 && mouseX < 650 && mouseY > 350 && mouseY < 450) {
     mode = game;
+    music.pause();
+    music.rewind();
+    AI = false;
   }
 }

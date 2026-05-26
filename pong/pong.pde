@@ -1,3 +1,15 @@
+//music variables
+import ddf.minim.*;
+import ddf.minim.analysis.*;
+import ddf.minim.effects.*;
+import ddf.minim.signals.*;
+import ddf.minim.spi.*;
+import ddf.minim.ugens.*;
+
+//sound variables
+Minim minim;
+AudioPlayer music, success, failure;
+
 
 //framework
 int mode;
@@ -16,13 +28,18 @@ float bx, by, bd; // for ball
 float vx, vy;
 float a = random(0, 2*PI);
 
+//1 player
+boolean AI;
+
 
 // key variables
 boolean wk, sk , uk, dk;
 
 //score
-int sl, sr, win;
+int sl, sr, timer;
 
+//side variables
+int rs, ls;
 
 void setup() {
   size(800, 600);
@@ -57,6 +74,19 @@ void setup() {
   //start score/win 
   sl = 0;
   sr = 0;
+  
+  //
+  timer = 100;
+  
+  //sides
+  
+  
+  //music
+  minim = new Minim(this);
+  music = minim.loadFile("MUSIC.mp3");
+  success = minim.loadFile("SUCCESS.wav");
+  failure = minim.loadFile("FAILURE.wav");
+  
 }
 
 void draw() {
