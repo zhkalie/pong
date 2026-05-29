@@ -10,6 +10,7 @@ void intro() {
   strokeWeight(5);
   stroke(c);
   fill(255);
+  tactile(150, 350, 200, 100);
   rect(250, 400, 200, 100);
   
   textSize(50);
@@ -21,6 +22,7 @@ void intro() {
   strokeWeight(5);
   stroke(c);
   fill(255);
+  tactile(450, 350, 200, 100);
   rect(550, 400, 200, 100);
   
   textSize(50);
@@ -33,13 +35,23 @@ void introclick(){
     mode = game;
     music.pause();
     music.rewind();
-    AI = true;
+    p1 = true;
   }
   
   if(mouseX > 450 && mouseX < 650 && mouseY > 350 && mouseY < 450) {
     mode = game;
     music.pause();
     music.rewind();
-    AI = false;
+    p1 = false;
+  }
+}
+
+void tactile (int x, int y, int w, int h) {
+  if(mouseX > x && mouseX < x+w && mouseY > y && mouseY < y+h) {
+    fill(b);
+    stroke(255);
+  } else {
+    fill(255);
+    stroke(c);
   }
 }

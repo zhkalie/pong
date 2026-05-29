@@ -30,7 +30,7 @@ float a = random(0, 2*PI);
 
 
 //1 player
-boolean AI;
+boolean p1;
 
 
 // key variables
@@ -38,9 +38,6 @@ boolean wk, sk , uk, dk;
 
 //score
 int sl, sr, timer;
-
-//side variables
-int rs, ls;
 
 void setup() {
   size(800, 600);

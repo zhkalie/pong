@@ -6,21 +6,24 @@ void game() {
   
     //score
   textSize(80);
-  text(ls, 200, 80);
+  text(sl, 200, 80);
   text(sr, 600, 80);
+  if( sl == 5 || sr == 5) {
+    mode = gameover;
+  }
   
   if(bx < 0) {
     sr++;
     bx = width/2;
     by = height/2;
-    
+    timer = 100;
   }
   
   if(bx > 800) {
-    ls++;
+    sl++;
     bx = width/2;
     by = height/2;
-    
+    timer = 100;
     
   }
   
@@ -29,22 +32,22 @@ void game() {
   circle(lx, ly, ld);
   circle(rx, ry, rd);
   
+  
   //moving paddles
   if (wk == true) ly = ly - 5;
   if (sk == true) ly = ly + 5;
   
-  if(AI == false) {
+  if(p1 == false) {
     if (uk == true) ry = ry - 5;
     if (dk == true) ry = ry + 5;
-  //} else {
-  //  if (bx = rs) {
-  //    if (by > ry) {
-  //      ry = by;
-  //    } 
-  //    if (by < ry) {
-  //      ry = by;
-  //    }
-  //  }
+  } else {
+    if (p1 == true) {
+      if (by < ry - 5) {
+        ry = ry - 2;
+      } else if (by > ry + 5) {
+        ry = ry + 2;
+      }
+    }
   }
   
   //ball
@@ -52,9 +55,10 @@ void game() {
   circle(bx, by, bd);
   
   //moving ball 
-  bx = bx + vx;
-  by = by + vy;
-  
+  if(timer <= 0) {
+    bx = bx + vx;
+    by = by + vy;
+  } 
   
   if (by < bd/2 || by > height - bd/2) {
     vy = vy * -1;
@@ -78,16 +82,26 @@ void game() {
   //timer
   textSize(80);
   text(timer, 600, 500);
-  //timer = timer - 1;
+  timer = timer - 1;
   
-  
+  if(timer <= 0) {
+    timer = 0;
+  }
 
 }
 
 void gameclick(){
   if ( mouseX > 0 && mouseX < 800 && mouseY > 0 && mouseY < 600) {
     mode = pause;
-  } else {
-  if(timer == 0) mode = gameover;
-  }
+  } 
+  
+  
+  
+  
+  //else {
+  //  if ( rs == 5)  {
+  //  mode = gameover;
+  //} else if ( ls == 5) {
+  //  mode = gameover;
+  //}
 }
