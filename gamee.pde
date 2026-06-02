@@ -60,9 +60,16 @@ void game() {
     by = by + vy;
   } 
   
-  if (by < bd/2 || by > height - bd/2) {
-    vy = vy * -1;
-  }    
+  //top and bottom wall collisions
+  if (by <= bd/2) {
+    by = bd/2 + 1;
+    vy *= -1;
+  }
+
+  if (by >= height - bd/2) {
+    by = height - bd/2 - 1;
+    vy *= -1;
+  }   
   
   if( dist(lx, ly, bx, by) <ld/2 + bd/2) {
     vx = (bx - lx)/10;

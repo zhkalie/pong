@@ -2,7 +2,7 @@ void mouseReleased() {
   
   if (mode == intro) {
     introclick();
-  }else if (mode == game) {
+  }else if (mode == game) { 
     gameclick();
   }else if (mode == pause) {
     pauseclick();
